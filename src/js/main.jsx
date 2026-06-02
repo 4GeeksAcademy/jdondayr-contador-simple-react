@@ -9,10 +9,34 @@ import "bootstrap"
 import '../styles/index.css'
 
 // components
-import Home from './components/Home';
+import SecondsCounter from './components/SecondsCounter.jsx';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
-)
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
+let counter = 0;
+let interval = null;
+
+// Start counter function
+export const setMyInterval = () => {
+    if (interval != null) return;
+    interval = setInterval(() => {
+    counter++;
+    root.render(<SecondsCounter seconds={counter}/>)
+  }, 1000)
+}
+
+// Stop counter function
+export const clearMyInterval = () => {
+  clearInterval(interval);
+  interval = null;
+}
+
+// Restart counter function
+export const restartMyInterval = () => {
+  clearMyInterval()
+  counter = 0
+  root.render(<SecondsCounter seconds={counter} />)
+}
+
+root.render(<SecondsCounter seconds={counter} />)
+
